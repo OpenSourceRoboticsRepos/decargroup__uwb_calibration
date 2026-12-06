@@ -10,17 +10,17 @@ ros: none (rosbags read with bagpy, no ROS install)
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.py, docker/fetch_miluv_uwb_calib.py
 base_image: python:3.10-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: downloaded MILUV uwb_calib.zip members bias_calibration_tags0/1 (6 rosbags, 7.4 GB, fetched by HTTP range from the 13 GB figshare+ zip) + authors' uwb_calib_results.pickle
 demo: pyuwbcalib antenna-delay (L2/Huber/Cauchy) + power-correlated bias/std calibration on 2 MILUV sessions, check vs authors' released results, cross-session test, chi2 test and paper-style EKF
 run_command: docker build -t osrr/decargroup__uwb_calibration:demo . && docker run --rm -u $(id -u):$(id -g) -v $DATA:/data osrr/decargroup__uwb_calibration:demo python3 /opt/demo/fetch_miluv_uwb_calib.py /data bias_calibration_tags0 bias_calibration_tags1 && docker run --rm --name osrr_uwbcalib -u $(id -u):$(id -g) -v $DATA:/data osrr/decargroup__uwb_calibration:demo
 result: success
-result_detail: MILUV tags0->tags1: bias mean 12.45->6.40 (delays)->3.53 cm, std 19.29->18.05 cm (paper 11.11->5.91, 18.95->17.82); Huber delays/splines match authors' pickles to 0.000 ns; EKF RMSE -56%/-49% (paper -38%/-46%); RESULT: PASS
+result_detail: "MILUV tags0->tags1: bias mean 12.45->6.40 (delays)->3.53 cm, std 19.29->18.05 cm (paper 11.11->5.91, 18.95->17.82); Huber delays/splines match authors' pickles to 0.000 ns; EKF RMSE -56%/-49% (paper -38%/-46%); RESULT: PASS"
 fixes: pymlg needs build-essential (pybind11 C++ ext); pin pandas<2.2 (fillna(method=)); MILUV passive-listening field map (fpp1..fpp2_n) instead of repo's pr1..pr2_n; container run as host user (bagpy writes CSV next to bags); partial zip download via parallel HTTP ranges (figshare presigned URLs expire in 10 s, 13 GB archive); own EKF since repo's position_estimator is deprecated API
 image_size: 898 MB
 build_minutes: 4
 work_minutes: 65
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
