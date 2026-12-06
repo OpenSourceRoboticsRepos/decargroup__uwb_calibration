@@ -50,3 +50,10 @@ docker run --rm --name osrr_uwbcalib -u $(id -u):$(id -g) -v /path/data:/data os
 - The EKF in `run_demo.py` is a re-implementation of the paper's Sec. V-B estimator (the repo only has an outdated version in `deprecated/position_estimator.py`).
 - bagpy writes per-topic CSVs into a folder next to each bag, so the data mount must be writable.
 - CPU only; no ROS installation needed.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/decargroup__uwb_calibration:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/decargroup__uwb_calibration:demo osrr/decargroup__uwb_calibration:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
