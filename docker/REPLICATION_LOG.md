@@ -98,7 +98,8 @@ Figures (bias histograms per loss, bias/std splines) in `$DATA/demo_output/*.png
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2023/repos/decargroup__uwb_calibration
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/decargroup__uwb_calibration.git
+cd decargroup__uwb_calibration
 docker build --progress=plain -t osrr/decargroup__uwb_calibration:demo .
 DATA=/data/ecervera/replication_scratch/decargroup__uwb_calibration/data
 docker run --rm -u $(id -u):$(id -g) -v $DATA:/data osrr/decargroup__uwb_calibration:demo \
